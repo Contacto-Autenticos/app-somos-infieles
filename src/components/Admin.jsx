@@ -102,19 +102,19 @@ const Admin = () => {
     }
   };
 
-  const handleUpdateGuia = async (id, numeroGuia) => {
+  const handleUpdateEnvio = async (id, numeroGuia, transportadora) => {
     try {
       const { error } = await supabase
         .from('compradores_somos_infieles')
-        .update({ numero_guia: numeroGuia })
+        .update({ numero_guia: numeroGuia, transportadora: transportadora })
         .eq('id', id);
 
       if (error) throw error;
 
       // Update local state
-      setOrders(prev => prev.map(o => o.id === id ? { ...o, numero_guia: numeroGuia } : o));
+      setOrders(prev => prev.map(o => o.id === id ? { ...o, numero_guia: numeroGuia, transportadora: transportadora } : o));
     } catch (err) {
-      console.error('Error updating tracking number:', err);
+      console.error('Error updating shipping info:', err);
     }
   };
 
@@ -377,7 +377,8 @@ const Admin = () => {
                 <th>Ubicación</th>
                 <th>Vivienda / Torre / Apto</th>
                 <th>Despacho</th>
-                <th># Guía <br /> Coordinadora</th>
+                <th>Transportadora</th>
+                <th># Guía</th>
                 <th>Fecha y Hora</th>
               </tr>
             </thead>
@@ -463,6 +464,24 @@ const Admin = () => {
                         <input 
                           type="text"
                           className="tracking-input"
+                          placeholder="Ej: Coordinadora"
+                          value={order.transportadora || ''}
+                          disabled={order.despachado}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setOrders(prev => prev.map(o => o.id === order.id ? { ...o, transportadora: val } : o));
+                          }}
+                          onBlur={(e) => handleUpdateEnvio(order.id, order.numero_guia, e.target.value)}
+                        />
+                      )}
+                    </td>
+                    <td>
+                      {order.paquete === 'digital' ? (
+                        <div style={{ textAlign: 'center', color: '#aaa', fontSize: '0.85rem' }}>N/A</div>
+                      ) : (
+                        <input 
+                          type="text"
+                          className="tracking-input"
                           placeholder="Ej: 123456"
                           value={order.numero_guia || ''}
                           disabled={order.despachado}
@@ -470,7 +489,7 @@ const Admin = () => {
                             const val = e.target.value;
                             setOrders(prev => prev.map(o => o.id === order.id ? { ...o, numero_guia: val } : o));
                           }}
-                          onBlur={(e) => handleUpdateGuia(order.id, e.target.value)}
+                          onBlur={(e) => handleUpdateEnvio(order.id, e.target.value, order.transportadora)}
                         />
                       )}
                     </td>
@@ -546,12 +565,12 @@ const Admin = () => {
                 )}
               </div>
 
-              <div className="card-dispatch-row">
+              <div className="card-dispatch-row" style={{ flexWrap: 'wrap', gap: '10px' }}>
                 {order.paquete === 'digital' ? (
-                  <span style={{ color: '#aaa', fontSize: '0.85rem' }}>N/A</span>
+                  <span style={{ color: '#aaa', fontSize: '0.85rem', width: '100%' }}>N/A</span>
                 ) : (
                   <>
-                    <label className="dispatch-check-wrapper">
+                    <label className="dispatch-check-wrapper" style={{ width: '100%', marginBottom: '4px' }}>
                       <input 
                         type="checkbox" 
                         checked={order.despachado || false} 
@@ -559,18 +578,34 @@ const Admin = () => {
                       />
                       DESPACHO
                     </label>
-                    <input 
-                      type="text"
-                      className="tracking-input"
-                      placeholder="Ej: 123456"
-                      value={order.numero_guia || ''}
-                      disabled={order.despachado}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setOrders(prev => prev.map(o => o.id === order.id ? { ...o, numero_guia: val } : o));
-                      }}
-                      onBlur={(e) => handleUpdateGuia(order.id, e.target.value)}
-                    />
+                    <div style={{ display: 'flex', gap: '8px', width: '100%' }}>
+                      <input 
+                        type="text"
+                        className="tracking-input"
+                        style={{ flex: 1, minWidth: 0 }}
+                        placeholder="Transportadora"
+                        value={order.transportadora || ''}
+                        disabled={order.despachado}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setOrders(prev => prev.map(o => o.id === order.id ? { ...o, transportadora: val } : o));
+                        }}
+                        onBlur={(e) => handleUpdateEnvio(order.id, order.numero_guia, e.target.value)}
+                      />
+                      <input 
+                        type="text"
+                        className="tracking-input"
+                        style={{ flex: 1, minWidth: 0 }}
+                        placeholder="# Guía"
+                        value={order.numero_guia || ''}
+                        disabled={order.despachado}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setOrders(prev => prev.map(o => o.id === order.id ? { ...o, numero_guia: val } : o));
+                        }}
+                        onBlur={(e) => handleUpdateEnvio(order.id, e.target.value, order.transportadora)}
+                      />
+                    </div>
                   </>
                 )}
               </div>
