@@ -5,13 +5,10 @@ const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-async function updateEliana() {
+async function fixEliana() {
   const { data, error } = await supabase
     .from('compradores_somos_infieles')
-    .update({ 
-      estado_pago: 'aprobado',
-      mp_payment_id: '166790729162'
-    })
+    .update({ estado_pago: 'pagado' })
     .eq('email', 'elianass1204@gmail.com')
     .select();
 
@@ -20,8 +17,8 @@ async function updateEliana() {
     return;
   }
 
-  console.log("Updated Eliana's record with payment ID:");
+  console.log("Updated Eliana to pagado:");
   console.table(data);
 }
 
-updateEliana();
+fixEliana();

@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
                 return new Response("Not found", { headers: corsHeaders, status: 200 });
             }
 
-            if (regData.estado_pago === 'aprobado') {
+            if (regData.estado_pago === 'pagado') {
                 console.log("Pago ya procesado para", preference_id);
                 return new Response("Already processed", { headers: corsHeaders, status: 200 });
             }
@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
             const { error: updateError } = await supabase
                 .from('compradores_somos_infieles')
                 .update({
-                    estado_pago: 'aprobado',
+                    estado_pago: 'pagado',
                     mp_payment_id: String(paymentId)
                 })
                 .eq('id', regData.id)
@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
             if (updateError) {
                 console.error("Error actualizando registro:", updateError);
             } else {
-                console.log(`Registro ${regData.id} marcado como aprobado.`);
+                console.log(`Registro ${regData.id} marcado como pagado.`);
             }
         }
 
