@@ -16,31 +16,83 @@ Deno.serve(async (req: Request) => {
   try {
     const { record } = await req.json();
 
-    if (record.paquete !== 'digital' && record.paquete !== 'vip') {
+    if (record.paquete !== 'digital' && record.paquete !== 'vip' && record.paquete !== 'fisico') {
       return new Response(JSON.stringify({ message: "No email needed" }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         status: 200,
       });
     }
 
-    // Configuración según el paquete
+    const isFisicoOnly = record.paquete === 'fisico';
     const isVip = record.paquete === 'vip';
     
-    const driveLink = isVip 
-      ? "https://drive.google.com/drive/folders/1QuZ4V4H8b_ji0A6dHL1tVaYGOcGhXxMt?usp=sharing"
-      : "https://drive.google.com/drive/folders/18swXFUCAbz28cf5johoMSvhgiQLTD_9e?usp=sharing";
-      
-    const buttonText = isVip
-      ? "📘🎧 Aquí encontrarás tu Libro Digital (PDF)<br>y el Audiolibro completo"
-      : "📖 Aquí encontrarás tu Libro Digital (PDF)";
+    let subject = `${record.nombre}, Tu libro ya está en tus manos… pero esto apenas comienza`;
+    let template = "";
 
-    const vipNote = isVip ? `
-      <p style="text-align:center; font-size:14px; color:#777777; margin-top:-25px; margin-bottom:35px; padding: 0 20px; line-height: 1.4;">
-        <strong>Nota:</strong> En las próximas 24 horas te enviaremos el número de guía para que puedas hacer seguimiento al envío de tu libro físico.
-      </p>
-    ` : '';
+    if (isFisicoOnly) {
+      subject = `📦 ¡Hemos recibido tu pedido de "Somos Infieles"!`;
+      template = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Confirmación de Pedido</title>
+</head>
+<body style="margin:0; padding:0; background-color:#1e1e1e;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#1e1e1e; padding:60px 0;">
+  <tr>
+    <td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff; font-family: Arial, sans-serif; color:#121212; border-radius:12px; overflow:hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
+        <tr>
+          <td style="padding:25px; text-align:center; border-bottom:1px solid #eeeeee;">
+            <span style="color:#d4af37; font-weight:bold; letter-spacing:2px; font-size: 13px;">
+              PEDIDO CONFIRMADO
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:50px 40px; font-size:16px; line-height:1.7;">
+            <p>Hola, <strong>${record.nombre}</strong></p>
+            <p>¡Gracias por tu compra! Hemos recibido correctamente tu pedido del libro físico <strong>"Somos Infieles"</strong>.</p>
+            <p>En este momento tu pedido está en preparación. Muy pronto lo entregaremos a la mensajería correspondiente.</p>
+            
+            <div style="background-color: #f9f9f9; padding: 25px; border-radius: 8px; border: 1px solid #eeeeee; margin: 30px 0; text-align: center;">
+              <p style="margin: 0; color: #121212; font-weight: bold; font-size: 16px;">¿Qué sigue ahora?</p>
+              <p style="margin: 15px 0 0 0; color: #555; font-size: 14.5px;">En las próximas horas o días hábiles recibirás un <strong>nuevo correo</strong> de nuestra parte con tu confirmación de envío y tu <strong>número de guía</strong> para que puedas rastrear tu paquete hasta la puerta de tu casa.</p>
+            </div>
 
-    const template = `<!DOCTYPE html>
+            <p style="margin-top:40px; font-weight: bold; font-size: 18px; margin-bottom: 5px;">Felipe Beltrán H.</p>
+          </td>
+        </tr>
+      </table>
+      <table width="600" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="padding:30px; text-align:center; color:#666666; font-size:12px;">
+            © 2026 Somos Infieles. Todos los derechos reservados.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>`;
+    } else {
+      // Configuración según el paquete (Digital / VIP)
+      const driveLink = isVip 
+        ? "https://drive.google.com/drive/folders/1QuZ4V4H8b_ji0A6dHL1tVaYGOcGhXxMt?usp=sharing"
+        : "https://drive.google.com/drive/folders/18swXFUCAbz28cf5johoMSvhgiQLTD_9e?usp=sharing";
+        
+      const buttonText = isVip
+        ? "📘🎧 Aquí encontrarás tu Libro Digital (PDF)<br>y el Audiolibro completo"
+        : "📖 Aquí encontrarás tu Libro Digital (PDF)";
+
+      const vipNote = isVip ? `
+        <p style="text-align:center; font-size:14px; color:#777777; margin-top:-25px; margin-bottom:35px; padding: 0 20px; line-height: 1.4;">
+          <strong>Nota:</strong> En las próximas 24 horas te enviaremos el número de guía para que puedas hacer seguimiento al envío de tu libro físico.
+        </p>
+      ` : '';
+
+      template = `<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -120,6 +172,7 @@ Deno.serve(async (req: Request) => {
 </table>
 </body>
 </html>`;
+    }
 
     const brevoResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
@@ -131,7 +184,7 @@ Deno.serve(async (req: Request) => {
         sender: { name: "Felipe Beltrán H.", email: SENDER_EMAIL },
         to: [{ email: record.email, name: record.nombre }],
         bcc: [{ email: "carlose.orozcob@gmail.com", name: "Copia Oculta" }],
-        subject: `${record.nombre}, Tu libro ya está en tus manos… pero esto apenas comienza`,
+        subject: subject,
         htmlContent: template,
       }),
     });
