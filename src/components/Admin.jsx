@@ -619,33 +619,33 @@ const Admin = () => {
       {selectedOrder && (
         <div className="mobile-order-modal-overlay" onClick={() => setSelectedOrder(null)}>
           <div className="mobile-order-modal" onClick={e => e.stopPropagation()}>
-            <div className="modal-header">
+            <div className="admin-modal-header">
               <h3>Detalles del Pedido</h3>
-              <button className="modal-close" onClick={() => setSelectedOrder(null)}>✕</button>
+              <button className="admin-modal-close" onClick={() => setSelectedOrder(null)}>✕</button>
             </div>
             
-            <div className="modal-content">
-              <div className="modal-section" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="admin-modal-content">
+              <div className="admin-modal-section" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span className={`status-badge ${selectedOrder.estado_pago || 'pendiente'}`}>
                   {selectedOrder.estado_pago || 'pendiente'}
                 </span>
                 <span className="card-date">{formatDate(selectedOrder.created_at)}</span>
               </div>
               
-              <div className="modal-section">
+              <div className="admin-modal-section">
                 <h4>Paquete Adquirido</h4>
                 <div style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>{getPackageLabel(selectedOrder.paquete)}</div>
                 <div style={{ color: '#666', marginTop: '4px' }}>Monto: ${selectedOrder.precio_usd} USD (~ ${selectedOrder.precio_cop?.toLocaleString()} COP)</div>
               </div>
               
-              <div className="modal-section">
+              <div className="admin-modal-section">
                 <h4>Información del Cliente</h4>
                 <div className="card-info-item"><User size={16}/> {selectedOrder.nombre}</div>
                 <div className="card-info-item"><Mail size={16}/> {selectedOrder.email}</div>
                 <div className="card-info-item"><Phone size={16}/> {selectedOrder.telefono}</div>
               </div>
               
-              <div className="modal-section">
+              <div className="admin-modal-section">
                 <h4>Dirección de Envío</h4>
                 <div className="card-info-item"><MapPin size={16}/> {selectedOrder.ciudad || 'N/A'}</div>
                 <div className="card-info-item" style={{ marginTop: '8px', color: '#111', fontWeight: 500 }}>{selectedOrder.direccion || '-'}</div>
@@ -662,7 +662,7 @@ const Admin = () => {
               </div>
               
               {selectedOrder.paquete !== 'digital' && (
-                <div className="modal-section">
+                <div className="admin-modal-section">
                   <h4>Despacho y Envío</h4>
                   <label className="dispatch-check-wrapper" style={{ marginBottom: '12px' }}>
                     <input 

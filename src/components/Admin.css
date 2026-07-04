@@ -695,7 +695,7 @@
   animation: slideUp 0.3s ease-out;
 }
 
-.modal-header {
+.admin-modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -704,13 +704,13 @@
   border-bottom: 1px solid #f1f3f5;
 }
 
-.modal-header h3 {
+.admin-modal-header h3 {
   margin: 0;
   font-size: 1.2rem;
   color: #1a1a1a;
 }
 
-.modal-close {
+.admin-modal-close {
   background: #f1f3f5;
   border: none;
   width: 32px;
@@ -724,19 +724,19 @@
   cursor: pointer;
 }
 
-.modal-section {
+.admin-modal-section {
   margin-bottom: 1.5rem;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid #f1f3f5;
 }
 
-.modal-section:last-child {
+.admin-modal-section:last-child {
   border-bottom: none;
   margin-bottom: 0;
   padding-bottom: 0;
 }
 
-.modal-section h4 {
+.admin-modal-section h4 {
   margin: 0 0 10px 0;
   font-size: 0.9rem;
   color: var(--color-gold);
