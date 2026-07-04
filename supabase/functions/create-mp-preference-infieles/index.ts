@@ -54,6 +54,7 @@ Deno.serve(async (req: Request) => {
           }
         ],
         external_reference: reference,
+        notification_url: "https://oxmfdbhmurweboodezdc.supabase.co/functions/v1/mp-webhook-infieles",
         back_urls: {
           success: `${back_url}?status=approved&ref=${reference}`,
           failure: `${back_url}?status=failure&ref=${reference}`,

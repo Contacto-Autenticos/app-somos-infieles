@@ -22,10 +22,17 @@ const LandingPage = () => {
     // Check if returning from Mercado Pago
     const params = new URLSearchParams(window.location.search);
     const status = params.get('status');
+    const paymentId = params.get('payment_id');
     
     if (status && ['approved', 'failure', 'pending'].includes(status)) {
       setPaymentStatus(status);
       if (status === 'approved') {
+        // Double verification (fallback webhook)
+        if (paymentId) {
+          const webhookUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/mp-webhook-infieles?id=${paymentId}&topic=payment`;
+          fetch(webhookUrl, { mode: 'no-cors' }).catch(err => console.error("Fallback webhook failed:", err));
+        }
+
         let message = 'Un comprador ha finalizado exitosamente su pago en Mercado Pago.';
         const pendingData = localStorage.getItem('pendingPurchase');
         
