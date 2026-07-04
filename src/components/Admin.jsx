@@ -42,6 +42,7 @@ const Admin = () => {
   const [dateTo, setDateTo] = useState('');
   const [showDropdown, setShowDropdown] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
+  const [selectedOrder, setSelectedOrder] = useState(null);
 
   useEffect(() => {
     fetchOrders();
@@ -512,7 +513,7 @@ const Admin = () => {
           <div style={{ textAlign: 'center', padding: '3rem', background: 'white', borderRadius: '12px' }}>No hay transacciones registradas</div>
         ) : (
           orders.map((order) => (
-            <div className="mobile-order-card" key={order.id}>
+            <div className="mobile-order-card" key={order.id} onClick={() => setSelectedOrder(order)} style={{ cursor: 'pointer' }}>
               <div className="card-header-row">
                 <span className={`status-badge ${order.estado_pago || 'pendiente'}`}>
                   {order.estado_pago || 'pendiente'}
@@ -565,7 +566,7 @@ const Admin = () => {
                 )}
               </div>
 
-              <div className="card-dispatch-row" style={{ flexWrap: 'wrap', gap: '10px' }}>
+              <div className="card-dispatch-row" style={{ flexWrap: 'wrap', gap: '10px' }} onClick={e => e.stopPropagation()}>
                 {order.paquete === 'digital' ? (
                   <span style={{ color: '#aaa', fontSize: '0.85rem', width: '100%' }}>N/A</span>
                 ) : (
@@ -613,6 +614,110 @@ const Admin = () => {
           ))
         )}
       </div>
+
+      {/* Mobile Order Modal */}
+      {selectedOrder && (
+        <div className="mobile-order-modal-overlay" onClick={() => setSelectedOrder(null)}>
+          <div className="mobile-order-modal" onClick={e => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3>Detalles del Pedido</h3>
+              <button className="modal-close" onClick={() => setSelectedOrder(null)}>✕</button>
+            </div>
+            
+            <div className="modal-content">
+              <div className="modal-section" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className={`status-badge ${selectedOrder.estado_pago || 'pendiente'}`}>
+                  {selectedOrder.estado_pago || 'pendiente'}
+                </span>
+                <span className="card-date">{formatDate(selectedOrder.created_at)}</span>
+              </div>
+              
+              <div className="modal-section">
+                <h4>Paquete Adquirido</h4>
+                <div style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>{getPackageLabel(selectedOrder.paquete)}</div>
+                <div style={{ color: '#666', marginTop: '4px' }}>Monto: ${selectedOrder.precio_usd} USD (~ ${selectedOrder.precio_cop?.toLocaleString()} COP)</div>
+              </div>
+              
+              <div className="modal-section">
+                <h4>Información del Cliente</h4>
+                <div className="card-info-item"><User size={16}/> {selectedOrder.nombre}</div>
+                <div className="card-info-item"><Mail size={16}/> {selectedOrder.email}</div>
+                <div className="card-info-item"><Phone size={16}/> {selectedOrder.telefono}</div>
+              </div>
+              
+              <div className="modal-section">
+                <h4>Dirección de Envío</h4>
+                <div className="card-info-item"><MapPin size={16}/> {selectedOrder.ciudad || 'N/A'}</div>
+                <div className="card-info-item" style={{ marginTop: '8px', color: '#111', fontWeight: 500 }}>{selectedOrder.direccion || '-'}</div>
+                
+                {selectedOrder.paquete !== 'digital' && (
+                  <div className="card-info-item" style={{ marginTop: '8px' }}>
+                    {selectedOrder.tipo_vivienda === 'casa' ? (
+                      <><Home size={16}/> Casa</>
+                    ) : (
+                      <><Building size={16}/> {selectedOrder.nombre_unidad || 'Unidad'} (T: {selectedOrder.piso} | Apto: {selectedOrder.apartamento})</>
+                    )}
+                  </div>
+                )}
+              </div>
+              
+              {selectedOrder.paquete !== 'digital' && (
+                <div className="modal-section">
+                  <h4>Despacho y Envío</h4>
+                  <label className="dispatch-check-wrapper" style={{ marginBottom: '12px' }}>
+                    <input 
+                      type="checkbox" 
+                      checked={selectedOrder.despachado || false} 
+                      onChange={() => {
+                        handleToggleDespacho(selectedOrder.id, selectedOrder.despachado);
+                        setSelectedOrder(prev => ({ ...prev, despachado: !prev.despachado }));
+                      }}
+                    />
+                    MARCAR COMO DESPACHADO
+                  </label>
+                  
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <div>
+                      <label style={{ fontSize: '0.8rem', color: '#666', marginBottom: '4px', display: 'block' }}>Transportadora</label>
+                      <input 
+                        type="text"
+                        className="tracking-input"
+                        style={{ width: '100%' }}
+                        placeholder="Ej: Coordinadora"
+                        value={selectedOrder.transportadora || ''}
+                        disabled={selectedOrder.despachado}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setOrders(prev => prev.map(o => o.id === selectedOrder.id ? { ...o, transportadora: val } : o));
+                          setSelectedOrder(prev => ({ ...prev, transportadora: val }));
+                        }}
+                        onBlur={(e) => handleUpdateEnvio(selectedOrder.id, selectedOrder.numero_guia, e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ fontSize: '0.8rem', color: '#666', marginBottom: '4px', display: 'block' }}>Número de Guía</label>
+                      <input 
+                        type="text"
+                        className="tracking-input"
+                        style={{ width: '100%' }}
+                        placeholder="Ej: 123456"
+                        value={selectedOrder.numero_guia || ''}
+                        disabled={selectedOrder.despachado}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setOrders(prev => prev.map(o => o.id === selectedOrder.id ? { ...o, numero_guia: val } : o));
+                          setSelectedOrder(prev => ({ ...prev, numero_guia: val }));
+                        }}
+                        onBlur={(e) => handleUpdateEnvio(selectedOrder.id, e.target.value, selectedOrder.transportadora)}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Bottom Navigation */}
       <div className="mobile-bottom-nav">
