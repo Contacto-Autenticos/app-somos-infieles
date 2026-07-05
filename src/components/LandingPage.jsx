@@ -39,6 +39,16 @@ const LandingPage = () => {
         if (pendingData) {
           try {
             const data = JSON.parse(pendingData);
+            
+            // Registrar evento de Compra en Facebook Pixel
+            if (typeof window !== 'undefined' && window.fbq) {
+              window.fbq('track', 'Purchase', {
+                value: data.priceUSD,
+                currency: 'USD',
+                content_name: data.pkgTitle
+              });
+            }
+
             message = `${data.name} ha finalizado su compra del paquete ${data.pkgTitle} por $${data.priceUSD} USD.`;
             localStorage.removeItem('pendingPurchase');
           } catch (e) {
