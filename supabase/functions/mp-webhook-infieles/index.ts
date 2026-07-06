@@ -57,24 +57,29 @@ Deno.serve(async (req) => {
 
         const paymentData = await mpResponse.json();
         const status = paymentData.status; 
-        const preference_id = paymentData.order?.preference_id; // Alternativamente usar external_reference si lo configuramos
+        const preference_id = paymentData.order?.preference_id;
+        const external_reference = paymentData.external_reference;
 
         // Solo procesamos si está aprobado
-        if (status === "approved" && preference_id) {
+        if (status === "approved" && (preference_id || external_reference)) {
             // Verificar estado actual
-            const { data: regData, error: fetchError } = await supabase
-                .from('compradores_somos_infieles')
-                .select('*')
-                .eq('mp_preference_id', preference_id)
-                .single();
+            let query = supabase.from('compradores_somos_infieles').select('*');
+            
+            if (external_reference) {
+                query = query.eq('external_reference', external_reference);
+            } else {
+                query = query.eq('mp_preference_id', preference_id);
+            }
+
+            const { data: regData, error: fetchError } = await query.maybeSingle();
 
             if (fetchError || !regData) {
-                console.error("Registro no encontrado para preference_id:", preference_id);
+                console.error("Registro no encontrado para referencia:", external_reference || preference_id);
                 return new Response("Not found", { headers: corsHeaders, status: 200 });
             }
 
             if (regData.estado_pago === 'pagado') {
-                console.log("Pago ya procesado para", preference_id);
+                console.log("Pago ya procesado para", regData.id);
                 return new Response("Already processed", { headers: corsHeaders, status: 200 });
             }
 

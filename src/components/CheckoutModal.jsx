@@ -119,7 +119,8 @@ const CheckoutModal = ({ isOpen, onClose, packageType }) => {
           precio_usd: pkg.priceUSD,
           precio_cop: data.unit_price_cop,
           estado_pago: 'pendiente',
-          mp_preference_id: data.id
+          mp_preference_id: data.id,
+          external_reference: reference
         }]);
 
       if (dbError) {
