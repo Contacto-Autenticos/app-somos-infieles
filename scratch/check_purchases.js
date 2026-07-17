@@ -5,11 +5,23 @@ const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-async function fixEliana() {
+async function fixJairo() {
+  const email = 'j_usme@hotmail.com';
+
+  // Check current status
+  const { data: currentData, error: currentError } = await supabase
+    .from('compradores_somos_infieles')
+    .select('*')
+    .eq('email', email);
+
+  console.log("Current record:");
+  console.table(currentData);
+
+  // Update status
   const { data, error } = await supabase
     .from('compradores_somos_infieles')
     .update({ estado_pago: 'pagado' })
-    .eq('email', 'elianass1204@gmail.com')
+    .eq('email', email)
     .select();
 
   if (error) {
@@ -17,8 +29,8 @@ async function fixEliana() {
     return;
   }
 
-  console.log("Updated Eliana to pagado:");
+  console.log("\nUpdated record:");
   console.table(data);
 }
 
-fixEliana();
+fixJairo();
