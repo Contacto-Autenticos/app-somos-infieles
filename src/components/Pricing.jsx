@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import CTAButton from './CTAButton';
 import './Pricing.css';
+import { BookOpen, Sparkles, Headphones, FileText } from 'lucide-react';
 
 const CheckIcon = ({ size = 20, color = 'var(--color-gold)' }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
@@ -99,11 +100,11 @@ const Pricing = () => {
             
             <ul className="plan-features">
               <li style={{ alignItems: 'flex-start', marginBottom: '12px' }}>
-                <span style={{ marginRight: '10px' }}>📖</span> 
+                <span style={{ marginRight: '10px', marginTop: '2px' }}><BookOpen size={20} color="#2563eb" /></span> 
                 <span><strong>Lee &rarr;</strong> Libro físico.</span>
               </li>
               <li style={{ alignItems: 'flex-start', marginBottom: '12px' }}>
-                <span style={{ marginRight: '10px' }}>🪞</span> 
+                <span style={{ marginRight: '10px', marginTop: '2px' }}><Sparkles size={20} color="#d4af37" /></span> 
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
                   <span><strong>Reflexiona &rarr;</strong> El Espejo Interior.</span>
                   <ul style={{ listStyleType: 'none', paddingLeft: 0, marginTop: '8px', fontSize: '0.85em', color: 'var(--color-darker)', lineHeight: '1.4' }}>
@@ -116,12 +117,12 @@ const Pricing = () => {
                 </div>
               </li>
               <li style={{ alignItems: 'flex-start', marginBottom: '12px' }}>
-                <span style={{ marginRight: '10px' }}>🎧</span> 
+                <span style={{ marginRight: '10px', marginTop: '2px' }}><Headphones size={20} color="#4b5563" /></span> 
                 <span><strong>Revive &rarr;</strong> Audiolibro.</span>
               </li>
               <li style={{ alignItems: 'flex-start' }}>
-                <span style={{ marginRight: '10px' }}>📄</span> 
-                <span><strong>Consulta &rarr;</strong> Versión digital.</span>
+                <span style={{ marginRight: '10px', marginTop: '2px' }}><FileText size={20} color="#6366f1" /></span> 
+                <span><strong>Consulta &rarr;</strong> Libro versión digital PDF.</span>
               </li>
             </ul>
             
