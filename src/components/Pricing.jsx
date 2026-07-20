@@ -58,10 +58,10 @@ const Pricing = () => {
             <h3 className="plan-name">Solo Digital</h3>
             <p className="plan-desc">Acceso inmediato a la verdad desde cualquier dispositivo.</p>
             <div className="plan-price-container">
-              <span className="original-price">$29 USD</span>
+              <span className="original-price">$39 USD</span>
               <div className="plan-price">
                 <span className="currency">$</span>
-                <span className="amount">15</span>
+                <span className="amount">19</span>
                 <span className="period">USD</span>
               </div>
             </div>
@@ -86,10 +86,10 @@ const Pricing = () => {
             <p className="plan-desc">Para los puristas del papel que aman el olor a libro nuevo.</p>
             <div className="last-units-badge">¡SOLO QUEDAN 14 COPIAS FÍSICAS!</div>
             <div className="plan-price-container">
-              <span className="original-price">$39 USD</span>
+              <span className="original-price">$60 USD</span>
               <div className="plan-price">
                 <span className="currency">$</span>
-                <span className="amount">20</span>
+                <span className="amount">29</span>
                 <span className="period">USD</span>
               </div>
             </div>
@@ -117,10 +117,10 @@ const Pricing = () => {
             </p>
             <div className="last-units-badge">¡SOLO QUEDAN 14 COPIAS FÍSICAS!</div>
             <div className="plan-price-container">
-              <span className="original-price" style={{ color: 'rgba(0,0,0,0.4)' }}>$89 USD</span>
+              <span className="original-price" style={{ color: 'rgba(0,0,0,0.4)' }}>$100 USD</span>
               <div className="plan-price">
                 <span className="currency">$</span>
-                <span className="amount">22</span>
+                <span className="amount">34</span>
                 <span className="period">USD</span>
               </div>
             </div>
@@ -132,6 +132,13 @@ const Pricing = () => {
               <li className="bonus-feature">
                 <CheckIcon color="#059669" /> 
                 <span style={{ color: '#059669', fontWeight: 'bold' }}>BONUS: Audiolibro Completo</span>
+              </li>
+              <li className="bonus-feature" style={{ alignItems: 'flex-start' }}>
+                <CheckIcon color="#059669" /> 
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <span style={{ color: '#059669', fontWeight: 'bold' }}>BONUS EXTRA: "EL ESPEJO INTERIOR"</span>
+                  <span style={{ color: 'var(--color-dark)', fontSize: '0.85em', lineHeight: '1.2', marginTop: '4px' }}>Cuaderno práctico de reflexión para acompañar la lectura de SOMOS INFIELES</span>
+                </div>
               </li>
             </ul>
             

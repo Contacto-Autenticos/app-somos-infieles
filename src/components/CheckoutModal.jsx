@@ -5,9 +5,9 @@ import './CheckoutModal.css';
 
 // Package configuration: maps packageType to title and USD price
 const PACKAGE_CONFIG = {
-  digital: { title: 'Somos Infieles - Solo Digital (PDF)', priceUSD: 15 },
-  physical: { title: 'Somos Infieles - Solo Físico', priceUSD: 20 },
-  vip: { title: 'Somos Infieles - Experiencia VIP', priceUSD: 22 }
+  digital: { title: 'Somos Infieles - Solo Digital (PDF)', priceUSD: 19 },
+  physical: { title: 'Somos Infieles - Solo Físico', priceUSD: 29 },
+  vip: { title: 'Somos Infieles - Experiencia VIP', priceUSD: 34 }
 };
 
 const CheckoutModal = ({ isOpen, onClose, packageType }) => {

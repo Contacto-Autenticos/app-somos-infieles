@@ -83,7 +83,7 @@ Deno.serve(async (req: Request) => {
         : "https://drive.google.com/drive/folders/18swXFUCAbz28cf5johoMSvhgiQLTD_9e?usp=sharing";
         
       const buttonText = isVip
-        ? "📘🎧 Aquí encontrarás tu Libro Digital (PDF)<br>y el Audiolibro completo"
+        ? "📘🎧 Aquí encontrarás tu Libro Digital (PDF),<br>el Audiolibro completo y tu bonus extra:<br>El espejo interior (cuaderno de reflexiones)"
         : "📖 Aquí encontrarás tu Libro Digital (PDF)";
 
       const vipNote = isVip ? `
