@@ -16,7 +16,22 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const { title, unit_price_usd, user_email, reference, back_url } = await req.json();
+    const { title, unit_price_usd: client_unit_price, package_type, user_email, reference, back_url } = await req.json();
+
+    // Server-side dynamic price validation
+    const cutoffDate = new Date('2026-07-20T00:00:00-05:00').getTime();
+    const now = Date.now();
+    const isOld = now < cutoffDate;
+    
+    let server_unit_price_usd = client_unit_price; // fallback if package_type is missing
+    
+    if (package_type === 'digital') {
+      server_unit_price_usd = isOld ? 15 : 19;
+    } else if (package_type === 'physical') {
+      server_unit_price_usd = isOld ? 20 : 29;
+    } else if (package_type === 'vip') {
+      server_unit_price_usd = isOld ? 22 : 34;
+    }
 
     let rate = FALLBACK_USD_TO_COP_RATE;
     try {
@@ -35,7 +50,7 @@ Deno.serve(async (req: Request) => {
     }
 
     // Convert USD to COP
-    const unit_price_cop = Math.round(unit_price_usd * rate);
+    const unit_price_cop = Math.round(server_unit_price_usd * rate);
 
     const response = await fetch("https://api.mercadopago.com/checkout/preferences", {
       method: "POST",

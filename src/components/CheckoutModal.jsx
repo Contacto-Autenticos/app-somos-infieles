@@ -4,10 +4,16 @@ import { supabase } from '../supabaseClient';
 import './CheckoutModal.css';
 
 // Package configuration: maps packageType to title and USD price
-const PACKAGE_CONFIG = {
-  digital: { title: 'Somos Infieles - Solo Digital (PDF)', priceUSD: 19 },
-  physical: { title: 'Somos Infieles - Solo Físico', priceUSD: 29 },
-  vip: { title: 'Somos Infieles - Experiencia VIP', priceUSD: 34 }
+const getPackageConfig = () => {
+  const cutoffDate = new Date('2026-07-20T00:00:00-05:00').getTime();
+  const now = Date.now();
+  const isOld = now < cutoffDate;
+  
+  return {
+    digital: { title: 'Somos Infieles - Solo Digital (PDF)', priceUSD: isOld ? 15 : 19 },
+    physical: { title: 'Somos Infieles - Solo Físico', priceUSD: isOld ? 20 : 29 },
+    vip: { title: 'Somos Infieles - Experiencia VIP', priceUSD: isOld ? 22 : 34 }
+  };
 };
 
 const CheckoutModal = ({ isOpen, onClose, packageType }) => {
@@ -38,6 +44,7 @@ const CheckoutModal = ({ isOpen, onClose, packageType }) => {
   if (!isOpen) return null;
 
   const isPhysical = packageType === 'physical' || packageType === 'vip';
+  const PACKAGE_CONFIG = getPackageConfig();
   const pkg = PACKAGE_CONFIG[packageType] || PACKAGE_CONFIG.digital;
 
   const handleChange = (e) => {
@@ -80,6 +87,7 @@ const CheckoutModal = ({ isOpen, onClose, packageType }) => {
           body: JSON.stringify({
             title: pkg.title,
             unit_price_usd: pkg.priceUSD,
+            package_type: packageType,
             user_email: formData.email,
             reference: reference,
             back_url: backUrl

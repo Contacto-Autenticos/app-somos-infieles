@@ -32,6 +32,12 @@ const Pricing = () => {
     setModalConfig({ ...modalConfig, isOpen: false });
   };
 
+  const cutoffDate = new Date('2026-07-20T00:00:00-05:00').getTime();
+  const now = Date.now();
+  const activePrices = now < cutoffDate 
+    ? { digital: 15, physical: 20, vip: 22 } 
+    : { digital: 19, physical: 29, vip: 34 };
+
   return (
     <section id="pricing" className="pricing-section section-padding">
       <div className="container">
@@ -62,7 +68,7 @@ const Pricing = () => {
               <span className="original-price">$39 USD</span>
               <div className="plan-price">
                 <span className="currency">$</span>
-                <span className="amount">19</span>
+                <span className="amount">{activePrices.digital}</span>
                 <span className="period">USD</span>
               </div>
             </div>
@@ -93,7 +99,7 @@ const Pricing = () => {
               <span className="original-price" style={{ color: 'rgba(0,0,0,0.4)' }}>$100 USD</span>
               <div className="plan-price">
                 <span className="currency">$</span>
-                <span className="amount">34</span>
+                <span className="amount">{activePrices.vip}</span>
                 <span className="period">USD</span>
               </div>
             </div>
@@ -143,7 +149,7 @@ const Pricing = () => {
               <span className="original-price">$60 USD</span>
               <div className="plan-price">
                 <span className="currency">$</span>
-                <span className="amount">29</span>
+                <span className="amount">{activePrices.physical}</span>
                 <span className="period">USD</span>
               </div>
             </div>
