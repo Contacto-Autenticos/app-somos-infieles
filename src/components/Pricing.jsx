@@ -80,7 +80,60 @@ const Pricing = () => {
             />
           </div>
 
-          {/* Plan Estándar (Físico) */}
+          {/* Plan VIP (Best Seller) - MOVED TO MIDDLE */}
+          <div className="pricing-card vip">
+            <div className="popular-badge">MÁS RECOMENDADO</div>
+            <h3 className="plan-name text-gold">Experiencia VIP</h3>
+            <p className="plan-desc" style={{ color: 'var(--color-darker)' }}>
+              La colección completa para una transformación profunda y discreta.
+            </p>
+            <div className="last-units-badge">¡SOLO QUEDAN 14 COPIAS FÍSICAS!</div>
+            <div className="plan-price-container">
+              <span className="original-price" style={{ color: 'rgba(0,0,0,0.4)' }}>$100 USD</span>
+              <div className="plan-price">
+                <span className="currency">$</span>
+                <span className="amount">34</span>
+                <span className="period">USD</span>
+              </div>
+            </div>
+            
+            <ul className="plan-features">
+              <li style={{ alignItems: 'flex-start', marginBottom: '12px' }}>
+                <span style={{ marginRight: '10px' }}>📖</span> 
+                <span><strong>Lee &rarr;</strong> Libro físico.</span>
+              </li>
+              <li style={{ alignItems: 'flex-start', marginBottom: '12px' }}>
+                <span style={{ marginRight: '10px' }}>🪞</span> 
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <span><strong>Reflexiona &rarr;</strong> El Espejo Interior.</span>
+                  <ul style={{ listStyleType: 'none', paddingLeft: 0, marginTop: '8px', fontSize: '0.85em', color: 'var(--color-darker)', lineHeight: '1.4' }}>
+                    <li>✔ Más de 30 páginas de ejercicios.</li>
+                    <li>✔ Preguntas de reflexión.</li>
+                    <li>✔ Espacios para escribir.</li>
+                    <li>✔ Plan de acción.</li>
+                    <li>✔ Diseñado para leer junto al libro.</li>
+                  </ul>
+                </div>
+              </li>
+              <li style={{ alignItems: 'flex-start', marginBottom: '12px' }}>
+                <span style={{ marginRight: '10px' }}>🎧</span> 
+                <span><strong>Revive &rarr;</strong> Audiolibro.</span>
+              </li>
+              <li style={{ alignItems: 'flex-start' }}>
+                <span style={{ marginRight: '10px' }}>📄</span> 
+                <span><strong>Consulta &rarr;</strong> Versión digital.</span>
+              </li>
+            </ul>
+            
+            <CTAButton 
+              text="Quiero Todo + Bonus" 
+              className="pricing-cta" 
+              darkNote={true} 
+              onClick={() => openModal('vip')}
+            />
+          </div>
+
+          {/* Plan Estándar (Físico) - MOVED TO RIGHT */}
           <div className="pricing-card standard">
             <h3 className="plan-name">Solo Físico</h3>
             <p className="plan-desc">Para los puristas del papel que aman el olor a libro nuevo.</p>
@@ -105,48 +158,6 @@ const Pricing = () => {
               text="Elegir Físico" 
               className="pricing-cta" 
               onClick={() => openModal('physical')}
-            />
-          </div>
-
-          {/* Plan VIP (Best Seller) */}
-          <div className="pricing-card vip">
-            <div className="popular-badge">LA EXPERIENCIA TOTAL</div>
-            <h3 className="plan-name text-gold">Experiencia VIP</h3>
-            <p className="plan-desc" style={{ color: 'var(--color-darker)' }}>
-              La colección completa para una transformación profunda y discreta.
-            </p>
-            <div className="last-units-badge">¡SOLO QUEDAN 14 COPIAS FÍSICAS!</div>
-            <div className="plan-price-container">
-              <span className="original-price" style={{ color: 'rgba(0,0,0,0.4)' }}>$100 USD</span>
-              <div className="plan-price">
-                <span className="currency">$</span>
-                <span className="amount">34</span>
-                <span className="period">USD</span>
-              </div>
-            </div>
-            
-            <ul className="plan-features">
-              <li><CheckIcon /> Libro Digital (PDF)</li>
-              <li><CheckIcon /> Libro Físico (Tapa Blanda)</li>
-              <li><CheckIcon /> Envío a Domicilio*</li>
-              <li className="bonus-feature">
-                <CheckIcon color="#059669" /> 
-                <span style={{ color: '#059669', fontWeight: 'bold' }}>BONUS: Audiolibro Completo</span>
-              </li>
-              <li className="bonus-feature" style={{ alignItems: 'flex-start' }}>
-                <CheckIcon color="#059669" /> 
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ color: '#059669', fontWeight: 'bold' }}>BONUS EXTRA: "EL ESPEJO INTERIOR"</span>
-                  <span style={{ color: 'var(--color-dark)', fontSize: '0.85em', lineHeight: '1.2', marginTop: '4px' }}>Cuaderno práctico de reflexión para acompañar la lectura de SOMOS INFIELES</span>
-                </div>
-              </li>
-            </ul>
-            
-            <CTAButton 
-              text="Quiero Todo + Bonus" 
-              className="pricing-cta" 
-              darkNote={true} 
-              onClick={() => openModal('vip')}
             />
           </div>
 
