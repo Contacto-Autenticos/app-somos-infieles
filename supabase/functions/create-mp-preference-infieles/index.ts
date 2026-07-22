@@ -26,11 +26,11 @@ Deno.serve(async (req: Request) => {
     let server_unit_price_usd = client_unit_price; // fallback if package_type is missing
     
     if (package_type === 'digital') {
-      server_unit_price_usd = isOld ? 15 : 19;
+      server_unit_price_usd = isOld ? 15 : 15;
     } else if (package_type === 'physical') {
-      server_unit_price_usd = isOld ? 20 : 29;
+      server_unit_price_usd = isOld ? 20 : 25;
     } else if (package_type === 'vip') {
-      server_unit_price_usd = isOld ? 22 : 34;
+      server_unit_price_usd = isOld ? 22 : 31;
     }
 
     let rate = FALLBACK_USD_TO_COP_RATE;

@@ -36,7 +36,7 @@ const Pricing = () => {
   const now = Date.now();
   const activePrices = now < cutoffDate 
     ? { digital: 15, physical: 20, vip: 22 } 
-    : { digital: 19, physical: 29, vip: 34 };
+    : { digital: 15, physical: 25, vip: 31 };
 
   return (
     <section id="pricing" className="pricing-section section-padding">
@@ -96,7 +96,7 @@ const Pricing = () => {
             </p>
             <div className="last-units-badge">¡SOLO QUEDAN 14 COPIAS FÍSICAS!</div>
             <div className="plan-price-container">
-              <span className="original-price" style={{ color: 'rgba(0,0,0,0.4)' }}>$100 USD</span>
+              <span className="original-price" style={{ color: 'rgba(0,0,0,0.4)' }}>$90 USD</span>
               <div className="plan-price">
                 <span className="currency">$</span>
                 <span className="amount">{activePrices.vip}</span>

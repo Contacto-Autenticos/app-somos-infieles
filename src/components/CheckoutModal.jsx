@@ -10,9 +10,9 @@ const getPackageConfig = () => {
   const isOld = now < cutoffDate;
   
   return {
-    digital: { title: 'Somos Infieles - Solo Digital (PDF)', priceUSD: isOld ? 15 : 19 },
-    physical: { title: 'Somos Infieles - Solo Físico', priceUSD: isOld ? 20 : 29 },
-    vip: { title: 'Somos Infieles - Experiencia VIP', priceUSD: isOld ? 22 : 34 }
+    digital: { title: 'Somos Infieles - Solo Digital (PDF)', priceUSD: isOld ? 15 : 15 },
+    physical: { title: 'Somos Infieles - Solo Físico', priceUSD: isOld ? 20 : 25 },
+    vip: { title: 'Somos Infieles - Experiencia VIP', priceUSD: isOld ? 22 : 31 }
   };
 };
 
